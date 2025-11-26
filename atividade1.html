@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TED - Análise de Alunos Aprovados</title>
+    <!-- Carregando Tailwind CSS para um visual limpo e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow-2xl">
+        <h1 class="text-3xl font-bold text-center mb-6 text-emerald-600 border-b pb-3">
+            Atividade 5: Análise de Alunos Aprovados
+        </h1>
+        
+        <p class="text-gray-600 mb-4 text-center">
+            Abaixo estão listados apenas os alunos com média final maior ou igual a 7.0.
+            <br>
+            Verifique o <strong>Console (F12)</strong> para a saída completa de cada aluno processado.
+        </p>
+
+        <div id="lista-aprovados" class="space-y-4">
+            <!-- Os resultados serão injetados aqui -->
+        </div>
+    </div>
+
+    <script>
+        // O JSON fornecido é, na verdade, um Array de Objetos JavaScript válido.
+        // Portanto, ele já está "transformado" e pronto para uso.
+        const dadosAlunosJSON = [
+            { "nome": "Maria Joaquinha", "notas": [8, 7.5, 9], "curso": "Sistemas para Internet" },
+            { "nome": "João Ricardo", "notas": [8, 8.5, 5], "curso": "Direito" },
+            { "nome": "José Henrique", "notas": [4, 10, 7], "curso": "Administração" },
+            { "nome": "Pedro da Silva", "notas": [6, 7.6, 7.5], "curso": "Sistemas para Internet" },
+            { "nome": "Silvana Morais", "notas": [6, 7.5, 9.5], "curso": "Sistemas de Informação" },
+            { "nome": "Patricia Castro", "notas": [1, 9, 10], "curso": "Arquitetura" },
+            { "nome": "Joana Ribeiro", "notas": [8, 9, 9], "curso": "Contabilidade" },
+            { "nome": "Rafael Rocha", "notas": [4, 4, 9], "curso": "Sistemas para Internet" },
+            { "nome": "Gustavo Henrique", "notas": [8, 7.5, 5], "curso": "Sistemas para Internet" }
+        ];
+
+        /**
+         * Desenvolve uma função que recebe o array de alunos, calcula a média
+         * de cada um e imprime os dados (nome, média e curso) apenas dos aprovados (média >= 7.0).
+         * @param {Array<Object>} alunos - O array de objetos de alunos.
+         */
+        function imprimirAlunosAprovados(alunos) {
+            const container = document.getElementById('lista-aprovados');
+            
+            alunos.forEach((aluno) => {
+                // 1. Cálculo da Média Aritmética
+                // Soma todas as notas no array 'notas'
+                const somaNotas = aluno.notas.reduce((acumulador, nota) => acumulador + nota, 0);
+                
+                // Calcula a média dividindo a soma pelo número de notas
+                const media = somaNotas / aluno.notas.length;
+                
+                // Arredonda a média para duas casas decimais para exibição
+                const mediaFormatada = media.toFixed(2);
+                
+                // Log completo no console (conforme orientação)
+                console.log(`[Processamento] Aluno: ${aluno.nome} | Média Calculada: ${mediaFormatada} | Curso: ${aluno.curso}`);
+
+                // 2. Condição para Imprimir/Exibir
+                if (media >= 7.0) {
+                    // Imprime no console (obrigatório pelo exercício)
+                    console.log(`[APROVADO] Nome: ${aluno.nome}, Média: ${mediaFormatada}, Curso: ${aluno.curso}`);
+
+                    // Exibe na tela (para melhor visualização do usuário)
+                    const alunoCard = document.createElement('div');
+                    alunoCard.className = 'p-4 border border-emerald-300 rounded-lg bg-emerald-50 shadow-sm transition hover:shadow-md';
+                    alunoCard.innerHTML = `
+                        <p class="text-lg font-bold text-emerald-800">${aluno.nome}</p>
+                        <p class="text-sm text-gray-700">Curso: ${aluno.curso}</p>
+                        <p class="text-md font-semibold mt-1">Média: <span class="text-2xl font-extrabold text-emerald-600">${mediaFormatada}</span></p>
+                    `;
+                    container.appendChild(alunoCard);
+                }
+            });
+
+            if (container.children.length === 0) {
+                 container.innerHTML = '<p class="text-center text-red-500 font-semibold">Nenhum aluno atingiu a média mínima de 7.0.</p>';
+            }
+        }
+
+        // Chama a função principal após o carregamento da página
+        imprimirAlunosAprovados(dadosAlunosJSON);
+    </script>
+
+</body>
+</html>
